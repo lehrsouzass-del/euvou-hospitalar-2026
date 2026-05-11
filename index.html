@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>#EUVOU Hospitalar 2026</title>
+
+<style>
+body {
+  margin: 0;
+  background: #000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+}
+
+.container {
+  width: 360px;
+  max-width: 95vw;
+  text-align: center;
+}
+
+canvas {
+  width: 100%;
+  border-radius: 16px;
+  cursor: pointer;
+  box-shadow: 0 0 25px rgba(0,0,0,0.5);
+}
+
+button {
+  margin-top: 12px;
+  padding: 12px;
+  width: 100%;
+  border: none;
+  border-radius: 8px;
+  background: #0E4B8B;
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #0a3563;
+}
+
+input { display: none; }
+
+.info {
+  color: #fff;
+  margin-top: 16px;
+  font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <canvas id="canvas" width="1080" height="1920"></canvas>
+  <button onclick="baixar()">Baixar imagem</button>
+  <button onclick="document.getElementById('file').click()">Adicionar minha foto</button>
+  <input type="file" id="file" accept="image/*">
+  <div class="info">
+    <p>Clique no círculo ou no botão acima para adicionar sua foto</p>
+  </div>
+</div>
+
+<script>
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+const file = document.getElementById("file");
+
+const template = new Image();
+template.crossOrigin = "anonymous";
+template.src = "https://raw.githubusercontent.com/lehrsouzass-del/euvou-hospitalar-2026/main/template.png";
+
+const circle = { x: 540, y: 430, r: 300 };
+
+template.onload = () => {
+  ctx.drawImage(template, 0, 0, canvas.width, canvas.height);
+};
+
+canvas.onclick = () => file.click();
+
+file.onchange = e => {
+  const img = new Image();
+  img.src = URL.createObjectURL(e.target.files[0]);
+
+  img.onload = () => {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(circle.x, circle.y, circle.r, 0, Math.PI*2);
+    ctx.clip();
+
+    const scale = Math.max(
+      (circle.r*2)/img.width,
+      (circle.r*2)/img.height
+    );
+
+    const w = img.width * scale;
+    const h = img.height * scale;
+
+    ctx.drawImage(img, circle.x - w/2, circle.y - h/2, w, h);
+    ctx.restore();
+
+    ctx.drawImage(template, 0, 0, canvas.width, canvas.height);
+  };
+};
+
+function baixar() {
+  const a = document.createElement("a");
+  a.download = "euvou-hospitalar-2026.png";
+  a.href = canvas.toDataURL("image/png");
+  a.click();
+}
+</script>
+
+</body>
+</html>
