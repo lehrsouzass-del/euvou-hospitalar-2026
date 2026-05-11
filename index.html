@@ -74,9 +74,10 @@ const file = document.getElementById("file");
 
 const template = new Image();
 template.crossOrigin = "anonymous";
-template.src = "https://raw.githubusercontent.com/lehrsouzass-del/euvou-hospitalar-2026/main/template.png";
+template.src = "https://raw.githubusercontent.com/lehrsouzass-del/euvou-hospitalar-2026/main/Convite%20Hospitalar%202026%20(37).png";
 
-const circle = { x: 540, y: 430, r: 300 };
+// Ajustado para a posição correta do círculo na arte
+const circle = { x: 540, y: 520, r: 280 };
 
 template.onload = () => {
   ctx.drawImage(template, 0, 0, canvas.width, canvas.height);
